@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brisbane Airport Transfers | Clear prices</title>
+<meta name="description" content="Airport transfers from every suburb within 90 km of Brisbane. Clear price for each suburb. Call or book online.">
+<style>
+  /* Three colours only: navy, amber, white */
+  :root { --navy: #12355b; --amber: #ffb400; --white: #ffffff; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--navy); font: 1.25rem/1.6 Arial, Helvetica, sans-serif; }
+  .wrap { max-width: 48rem; margin: 0 auto; padding: 0 1.25rem; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 4px solid var(--amber); outline-offset: 2px;
+  }
+
+  .hero { background: var(--navy); color: var(--white); padding: 2.5rem 0 3rem; }
+  .hero .tag { color: var(--amber); font-weight: 700; font-size: 1.1rem; }
+  .hero h1 { font-size: clamp(2.2rem, 9vw, 3.6rem); line-height: 1.1; margin: 0.5rem 0 1rem; }
+  .hero p { font-size: 1.3rem; margin: 0 0 1.75rem; max-width: 34rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-block; font: 700 1.25rem Arial, sans-serif; text-decoration: none; text-align: center;
+    padding: 1rem 1.6rem; border-radius: 0.6rem; border: 3px solid var(--amber); min-height: 3.5rem; cursor: pointer;
+  }
+  .btn.solid { background: var(--amber); color: var(--navy); }
+  .btn.line { background: transparent; color: var(--white); }
+  .btn.solid:hover { background: var(--white); border-color: var(--white); }
+
+  section { padding: 3rem 0 0; }
+  h2 { font-size: 2rem; line-height: 1.2; margin: 0 0 1rem; }
+  h2::after { content: ""; display: block; width: 4rem; height: 6px; background: var(--amber); margin-top: 0.5rem; }
+
+  .rates { display: grid; gap: 1rem; }
+  @media (min-width: 38rem) { .rates { grid-template-columns: repeat(3, 1fr); } }
+  .rate { border: 3px solid var(--navy); border-radius: 0.8rem; padding: 1.1rem; }
+  .rate b { display: block; font-size: 2.2rem; line-height: 1.1; }
+  .rate span { font-size: 1.1rem; }
+
+  .calc { background: var(--navy); color: var(--white); border-radius: 0.8rem; padding: 1.5rem; }
+  .calc label { display: block; font-weight: 700; margin-bottom: 0.5rem; }
+  select, input, textarea {
+    width: 100%; font: inherit; padding: 0.8rem; border: 3px solid var(--navy); border-radius: 0.5rem;
+    background: var(--white); color: var(--navy);
+  }
+  .calc select { border-color: var(--amber); }
+  .result { margin-top: 1.25rem; font-size: 1.15rem; }
+  .result .big { display: block; font-size: 3rem; font-weight: 700; color: var(--amber); line-height: 1.1; }
+  .small { font-size: 1rem; }
+
+  .search { margin-bottom: 1rem; }
+  .table-box { max-height: 28rem; overflow: auto; border: 3px solid var(--navy); border-radius: 0.6rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 1.1rem; }
+  th { position: sticky; top: 0; background: var(--navy); color: var(--white); text-align: left; padding: 0.7rem; }
+  td { padding: 0.65rem 0.7rem; border-bottom: 1px solid var(--navy); }
+  th:not(:first-child), td:not(:first-child) { text-align: right; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: #fff4d6; }
+  td:last-child { font-weight: 700; }
+
+  form { border: 3px solid var(--navy); border-radius: 0.8rem; padding: 1.25rem; display: grid; gap: 1rem; }
+  label { display: grid; gap: 0.35rem; font-weight: 700; }
+  .row { display: grid; gap: 1rem; }
+  @media (min-width: 36rem) { .row { grid-template-columns: 1fr 1fr; } }
+
+  footer { margin-top: 4rem; background: var(--navy); color: var(--white); padding: 2rem 0; font-size: 1.1rem; }
+  footer a { color: var(--amber); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">Domestic and International terminals</div>
+    <h1>Brisbane Airport Transfers</h1>
+    <p>Safe rides to and from the airport, from every suburb within 90 km of Brisbane. Check your price below.</p>
+    <div class="btns">
+      <a class="btn solid" href="tel:0433909774">Call 0433 909 774</a>
+      <a class="btn line" href="#price">Check my price</a>
+      <a class="btn line" href="#book">Book a ride</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="rates">
+    <h2>Our prices</h2>
+    <div class="rates">
+      <div class="rate"><b>By suburb</b><span>one clear price for each suburb</span></div>
+      <div class="rate"><b>$5</b><span>booking fee</span></div>
+      <div class="rate"><b>Tolls</b><span>extra, charged at cost</span></div>
+    </div>
+    <p>Your price depends on how far your suburb is from the airport. It includes a $5 booking fee. Tolls are extra. The same price applies going to or from the airport.</p>
+  </section>
+
+  <section id="price">
+    <h2>Check your price</h2>
+    <div class="calc">
+      <label for="sub">Choose your suburb</label>
+      <select id="sub"></select>
+      <div class="result" id="out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="suburbs">
+    <h2>All suburb prices</h2>
+    <p class="small">Distances are approximate road kilometres to Brisbane Airport. Prices include the $5 booking fee. Tolls are extra.</p>
+    <div class="search">
+      <label for="q">Search for your suburb</label>
+      <input id="q" type="search" placeholder="Type a suburb name" autocomplete="off">
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Suburb</th><th>Km</th><th>Price</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="small" id="none" hidden>No suburb found. Call us for a price.</p>
+    <p class="small">Suburb not listed? Call us and we will give you a price.</p>
+  </section>
+
+  <section id="book">
+    <h2>Book a ride</h2>
+    <form id="bookForm">
+      <label>Your name <input name="name" required autocomplete="name"></label>
+      <label>Phone number <input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Pickup address <input name="pickup" required autocomplete="street-address"></label>
+      <div class="row">
+        <label>Ride type
+          <select name="type">
+            <option>To the airport</option>
+            <option>From the airport</option>
+          </select>
+        </label>
+        <label>Terminal
+          <select name="terminal">
+            <option>Domestic</option>
+            <option>International</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Date <input name="date" type="date" required></label>
+        <label>Time <input name="time" type="time" required></label>
+      </div>
+      <div class="row">
+        <label>Passengers <input name="pax" type="number" min="1" max="8" value="1"></label>
+        <label>Bags <input name="bags" type="number" min="0" max="12" value="1"></label>
+      </div>
+      <label>Notes (flight number, child seat, etc.) <textarea name="notes" rows="3"></textarea></label>
+      <button class="btn solid" type="submit" style="border-color:var(--navy)">Send request</button>
+      <p class="small" style="margin:0">This opens your email app with your details ready. Press send there and we will reply to confirm.</p>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <!-- EDIT: put your real phone, email and business details -->
+    <div><strong>Brisbane Airport Transfers</strong></div>
+    <div><a href="tel:0433909774">0433 909 774</a> &middot; <a href="mailto:taranvirk13@gmail.com">taranvirk13@gmail.com</a></div>
+    <div>&copy; 2026</div>
+  </div>
+</footer>
+
+<script>
+  var FEE = 5;
+  var BOOKING_EMAIL = "taranvirk13@gmail.com";
+
+  /* EDIT: approximate road km to Brisbane Airport. Change any number and every price updates. */
+  var DATA = "Acacia Ridge:28,Albany Creek:24,Albion:9,Alderley:17,Algester:31,Annerley:19,Anstead:33,Archerfield:28,Arana Hills:21,Ascot:8,Ashgrove:18,Aspley:17,Auchenflower:16,Bald Hills:19,Banyo:11,Bardon:18,Bellbowrie:31,Belmont:24,Boondall:12,Bowen Hills:11,Bracken Ridge:17,Bridgeman Downs:18,Brighton:22,Brisbane City:14,Brookfield:28,Bulimba:14,Burbank:28,Calamvale:32,Camp Hill:18,Cannon Hill:15,Carina:18,Carina Heights:20,Carindale:23,Carseldine:16,Chandler:25,Chapel Hill:22,Chelmer:19,Chermside:16,Chermside West:18,Clayfield:10,Coopers Plains:27,Coorparoo:17,Corinda:22,Darra:25,Deagon:15,Doolandella:31,Drewvale:33,Durack:28,Dutton Park:17,Eagle Farm:4,East Brisbane:14,Eight Mile Plains:29,Ellen Grove:30,Enoggera:20,Everton Hills:20,Everton Park:17,Fairfield:20,Ferny Grove:24,Ferny Hills:24,Fig Tree Pocket:23,Fitzgibbon:18,Forest Lake:31,Fortitude Valley:12,Gaythorne:20,Geebung:14,Gordon Park:13,Graceville:20,Grange:14,Greenslopes:19,Gumdale:28,Hamilton:9,Hawthorne:14,Heathwood:30,Hemmant:15,Hendra:7,Herston:13,Highgate Hill:16,Holland Park:21,Holland Park West:22,Inala:27,Indooroopilly:19,Jamboree Heights:26,Jindalee:25,Kalinga:11,Kangaroo Point:15,Kedron:11,Kelvin Grove:14,Kenmore:22,Kenmore Hills:24,Keperra:21,Kuraby:31,Larapinta:35,Lota:25,Lutwyche:12,Lytton:18,Macgregor:26,Mackenzie:27,Manly:24,Manly West:22,Mansfield:22,McDowall:18,Middle Park:27,Milton:15,Mitchelton:19,Moggill:30,Moorooka:22,Morningside:15,Mount Gravatt:23,Mount Gravatt East:24,Mount Ommaney:25,Murarrie:12,Nathan:22,New Farm:11,Newmarket:15,Newstead:11,Norman Park:16,Northgate:10,Nudgee:8,Nudgee Beach:8,Nundah:9,Oxley:24,Paddington:15,Pallara:34,Petrie Terrace:15,Pinjarra Hills:29,Pinkenba:5,Port of Brisbane:10,Parkinson:32,Pullenvale:29,Ransome:27,Red Hill:14,Richlands:29,Riverhills:26,Robertson:25,Rochedale:30,Rochedale South:31,Rocklea:25,Salisbury:24,Sandgate:18,Seven Hills:17,Seventeen Mile Rocks:25,Sherwood:21,Shorncliffe:21,Sinnamon Park:24,South Brisbane:15,Spring Hill:14,St Lucia:18,Stafford:14,Stafford Heights:16,Stephens:21,Stretton:34,Sumner:27,Sunnybank:28,Sunnybank Hills:30,Taigum:16,Taringa:18,Tarragindi:20,Teneriffe:11,Tennyson:22,The Gap:22,Tingalpa:20,Toowong:18,Upper Kedron:25,Upper Mount Gravatt:25,Wacol:33,Wakerley:21,Wavell Heights:12,West End:16,Westlake:26,Willawong:30,Wilston:14,Windsor:11,Wishart:25,Wooloowin:10,Woolloongabba:16,Wynnum:22,Wynnum West:22,Yeerongpilly:19,Yeronga:21,Zillmere:15,Woodridge:33,Logan Central:33,Kingston:33,Slacks Creek:34,Springwood:31,Underwood:29,Shailer Park:36,Daisy Hill:35,Loganholme:37,Tanah Merah:36,Meadowbrook:40,Browns Plains:40,Regents Park:38,Hillcrest:38,Marsden:38,Crestmead:40,Waterford:42,Waterford West:40,Bethania:44,Edens Landing:44,Holmview:46,Beenleigh:47,Eagleby:47,Logan Village:55,Yarrabilba:55,Jimboomba:55,Park Ridge:45,Park Ridge South:47,Chambers Flat:48,Munruben:50,Greenbank:45,Boronia Heights:43,Berrinba:38,Heritage Park:40,Bahrs Scrub:52,Stockleigh:50,Cornubia:36,Carbrook:38,Mount Warren Park:46,Windaroo:50,Bannockburn:50,Buccan:52,Cedar Grove:62,Cedar Vale:58,Flagstone:58,Woodhill:62,Kooralbyn:70,Tamborine:62,Tamborine Mountain:75,Veresdale:65,Beaudesert:85,Alberton:55,Stapylton:55,Yatala:55,Norwell:60,Woongoolba:58,Luscombe:58,Wolffdene:60,Jacobs Well:62,Capalaba:28,Alexandra Hills:30,Birkdale:28,Wellington Point:27,Ormiston:28,Cleveland:32,Thornlands:34,Victoria Point:38,Redland Bay:40,Mount Cotton:36,Sheldon:33,Thorneside:25,Ipswich:45,Booval:42,Bundamba:38,Redbank:35,Goodna:31,Gailes:30,Camira:33,Springfield:38,Springfield Lakes:40,Brookwater:38,Augustine Heights:40,Redbank Plains:40,Collingwood Park:38,Bellbird Park:38,Raceview:44,Brassall:47,Karalee:45,Chuwar:42,Karana Downs:38,Rosewood:60,Walloon:55,Thagoona:50,Amberley:55,Yamanto:52,Churchill:48,Silkstone:42,One Mile:45,Eastern Heights:43,Leichhardt:42,North Ipswich:46,Wulkuraka:50,Lowood:70,Marburg:62,Fernvale:66,Laidley:80,Plainland:75,Grandchester:65,Peak Crossing:60,Harrisville:70,Redcliffe:35,Margate:35,Woody Point:37,Scarborough:37,Clontarf:35,Kippa-Ring:37,Rothwell:33,Deception Bay:38,Caboolture:50,Morayfield:46,Burpengary:42,Narangba:38,Kallangur:32,Murrumba Downs:28,Petrie:30,Lawnton:28,Strathpine:26,Bray Park:28,Joyner:28,Warner:25,Cashmere:28,Dakabin:36,North Lakes:34,Mango Hill:33,Griffin:32,Eatons Hill:24,Samford Village:33,Samford Valley:30,Camp Mountain:28,Mount Samson:33,Dayboro:45,Woodford:60,Beachmere:52,Bongaree:60,Banksia Beach:58,Sandstone Point:55,Ningi:55,Toorbul:60,Elimbah:58,Beerburrum:64,Glass House Mountains:70,Beerwah:72,Landsborough:78,Mooloolah Valley:85,Peachester:78,Wamuran:55,Bellmere:50,Upper Caboolture:55,Ocean View:45,Mount Mee:55,Bunya:28,Whiteside:33,Clear Mountain:32,Armstrong Creek:35,Brendale:24,Coomera:62,Pimpama:70,Ormeau:62,Oxenford:70,Helensvale:70,Hope Island:75,Paradise Point:78,Runaway Bay:80,Labrador:82,Southport:85,Surfers Paradise:88,Main Beach:87,Upper Coomera:66,Maudsland:65,Pacific Pines:68,Gaven:70,Arundel:72,Molendinar:80,Ashmore:82,Nerang:82,Carrara:85,Parkwood:78,Biggera Waters:80,Coombabah:79,Hollywell:79,Ormeau Hills:62";
+
+  var list = DATA.split(",").map(function (s) {
+    var p = s.split(":"); return { name: p[0], km: Number(p[1]) };
+  });
+  list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+  function rate(km) { return km < 20 ? 3 : km < 35 ? 2.75 : km < 45 ? 2.55 : 2.5; }
+  function price(km) { return (km * rate(km) + FEE).toFixed(2); }
+
+  var sel = document.getElementById("sub"), out = document.getElementById("out");
+  sel.innerHTML = '<option value="">Select a suburb</option>' + list.map(function (s, i) {
+    return '<option value="' + i + '">' + s.name + '</option>';
+  }).join("");
+  sel.addEventListener("change", function () {
+    if (sel.value === "") { out.innerHTML = ""; return; }
+    var s = list[sel.value];
+    out.innerHTML = s.name + ' to Brisbane Airport: about ' + s.km + ' km<span class="big">$' + price(s.km) +
+      '</span><span class="small">Includes $5 booking fee. Tolls extra.</span>';
+  });
+
+  var rows = document.getElementById("rows"), none = document.getElementById("none");
+  function draw(filter) {
+    var f = filter.trim().toLowerCase();
+    var shown = list.filter(function (s) { return s.name.toLowerCase().indexOf(f) !== -1; });
+    rows.innerHTML = shown.map(function (s) {
+      return "<tr><td>" + s.name + "</td><td>" + s.km + "</td><td>$" + price(s.km) + "</td></tr>";
+    }).join("");
+    none.hidden = shown.length > 0;
+  }
+  draw("");
+  document.getElementById("q").addEventListener("input", function (e) { draw(e.target.value); });
+
+  document.getElementById("bookForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = new FormData(e.target);
+    var lines = ["Name: " + f.get("name"), "Phone: " + f.get("phone"), "Ride: " + f.get("type"),
+      "Terminal: " + f.get("terminal"), "Pickup address: " + f.get("pickup"), "Date: " + f.get("date"),
+      "Time: " + f.get("time"), "Passengers: " + f.get("pax"), "Bags: " + f.get("bags"), "Notes: " + f.get("notes")];
+    window.location.href = "mailto:" + BOOKING_EMAIL + "?subject=" + encodeURIComponent("Airport ride request") +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+  });
+</script>
+</body>
+</html>
